@@ -146,6 +146,12 @@
   @keyframes wave{0%,100%{transform:rotate(2deg)}50%{transform:rotate(-15deg)}}
   .ph-ojos{transform-box:view-box;transform-origin:center 92px;animation:philblink 4.2s infinite}
   @keyframes philblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+  .gtcover{background:radial-gradient(85% 110% at 82% 30%,#3a2523 0%,#232326 42%,#17181a 100%)}
+  .gtcover .tlogo{position:absolute;top:28px;left:30px;height:auto;width:clamp(130px,19vw,200px);z-index:2;pointer-events:none}
+  .gtcover .tglow{position:absolute;right:-4%;top:-10%;width:52%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(232,96,79,.28),transparent 62%);pointer-events:none}
+  .gtcover .tshot{position:absolute;right:-3%;top:10%;width:50%;height:auto;border-radius:16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);z-index:1;transform:rotate(-2deg);pointer-events:none}
+  .gtcover .ggo{color:#f39a8c}
+  .gtcover .op i{background:#E8604F;box-shadow:0 0 8px #E8604F;animation:none}
   .gvid{background:#0e0d12}
   .gvid .vw{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
   .gvid iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
@@ -206,6 +212,8 @@
     .gcover .gphil{right:50%;transform:translateX(50%);top:16%;height:46%}
     .gcover .rglow{right:50%;transform:translateX(50%);top:8%;width:80%}
     .gcover .rlogo{top:20px;left:20px}
+    .gtcover .tshot{right:50%;top:14%;width:82%;transform:translateX(50%) rotate(-2deg)}
+    .gtcover .tlogo{top:18px;left:18px}
     .gvid .vw{align-items:flex-start;padding-top:56px}
     .gvid .gov{top:auto;bottom:12px;transition:none}
     .gvid.on.playing .gov{opacity:1}
@@ -283,7 +291,7 @@
         </div>
         <div class="gctl">
           <button class="ghint" id="ghint" aria-label="Ver la siguiente tarjeta"><span class="pill"></span><svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><span><span id="ghintT">Desliza</span><small id="ghintS">Ver video</small></span></button>
-          <span class="gcount" id="gcount"><b>01</b> / 03</span>
+          <span class="gcount" id="gcount"><b>01</b> / 04</span>
           <button class="garr" id="gprev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
           <button class="garr" id="gnext" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
         </div>
@@ -350,12 +358,28 @@
             <div class="lb">Inventario farmacéutico · Industry 4.0</div>
             <h3>REMI: tu inventario, siempre al día.</h3>
             <p>Se actualiza con fotos de tus documentos, controla caducidades y sustancias controladas, y planea y monitorea el reparto en vivo.</p>
-            <div class="row"><span class="op"><i></i>En operación hoy</span><button class="ggo" id="remiGo">Ver REMI en acción <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+            <div class="row"><span class="op"><i></i>En operación hoy</span><button class="ggo" data-video="remi">Ver REMI en acción <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
           </div>
         </article>
-        <article class="gcard gvid" aria-label="Video de REMI en acción">
-          <div class="vw"><iframe id="gvideo" title="REMI en acción (video)" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <article class="gcard gvid" data-key="remi" data-vid="QZzbQPbVqA8" aria-label="Video de REMI en acción">
+          <div class="vw"><iframe title="REMI en acción (video)" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
           <div class="gov"><div class="lb">REMI · En acción</div><h3>Mira REMI funcionando.</h3></div>
+        </article>
+        <article class="gcard gtcover" aria-label="Tempo">
+          <img class="tlogo" src="assets/tempo-lockup-night.svg" alt="Tempo" draggable="false">
+          <div class="tglow"></div>
+          <img class="tshot" src="assets/tempo-piso.jpg" alt="Piso de mesas de Tempo" draggable="false" loading="lazy">
+          <div class="gov">
+            <div class="lb">Punto de venta · Restaurantes y bares</div>
+            <h3>Tempo: el motor de servicio de tu restaurante.</h3>
+            <p>Mesas, cocina y barra, cobro y cuenta dividida, factura CFDI 4.0, inventario y corte de caja. Y sigue vendiendo aunque se caiga el internet.</p>
+            <div class="row"><span class="op"><i></i>Hecho en Monterrey</span><button class="ggo" data-video="tempo">Ver Tempo en acción <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+          </div>
+        </article>
+        <!-- Video de Tempo: pon el ID de YouTube en data-vid para activarlo. Vacío = la tarjeta no se muestra. -->
+        <article class="gcard gvid" data-key="tempo" data-vid="" aria-label="Video de Tempo en acción">
+          <div class="vw"><iframe title="Tempo en acción (video)" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <div class="gov"><div class="lb">Tempo · Recorrido de 3 minutos</div><h3>Un turno completo con Tempo.</h3></div>
         </article>
         <article class="gcard gnext" aria-label="Próximo sistema">
           <div><div class="lb2">Próximo sistema</div><h3>Tu operación puede ser el siguiente.</h3><button class="cta" data-go="4">Hablemos</button></div>
@@ -456,21 +480,22 @@
   // galería de sistemas
   (function(){
     const track=document.getElementById('gtrack'); if(!track) return;
+    // tarjetas de video sin ID se quitan, y su botón "Ver … en acción" se oculta
+    track.querySelectorAll('.gvid').forEach(v=>{if(!v.dataset.vid){const b=track.querySelector(`[data-video="${v.dataset.key}"]`);if(b)b.remove();v.remove();}});
     const cards=[...track.children], n=cards.length;
     const dw=document.getElementById('gdots'), count=document.getElementById('gcount');
     const prev=document.getElementById('gprev'), next=document.getElementById('gnext');
     const hint=document.getElementById('ghint'), hT=document.getElementById('ghintT'), hS=document.getElementById('ghintS');
-    const vid=document.getElementById('gvideo'), vcard=vid.closest('.gcard'), vi=cards.indexOf(vcard);
-    const VID='QZzbQPbVqA8';
-    let idx=0, inView=false, ready=false;
+    const vids=cards.filter(c=>c.classList.contains('gvid')).map(c=>({card:c,frame:c.querySelector('iframe'),id:c.dataset.vid,key:c.dataset.key,i:cards.indexOf(c),ready:false}));
+    let idx=0, inView=false;
     dw.innerHTML=cards.map((_,i)=>`<button role="tab" aria-label="Tarjeta ${i+1} de ${n}"></button>`).join('');
     const dots=[...dw.children];
     const pad=v=>String(v).padStart(2,'0');
-    function cmd(f){if(ready&&vid.contentWindow)vid.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:[]}),'*');}
-    function syncVideo(){const play=inView&&idx===vi;vcard.classList.toggle('playing',play);cmd(play?'playVideo':'pauseVideo');}
+    function cmd(v,f){if(v.ready&&v.frame.contentWindow)v.frame.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:[]}),'*');}
+    function syncVideo(){vids.forEach(v=>{const play=inView&&idx===v.i;v.card.classList.toggle('playing',play);cmd(v,play?'playVideo':'pauseVideo');});}
     function mark(i){idx=i;cards.forEach((c,k)=>c.classList.toggle('on',k===i));dots.forEach((d,k)=>{d.classList.toggle('on',k===i);d.setAttribute('aria-selected',k===i);});
       count.innerHTML=`<b>${pad(i+1)}</b> / ${pad(n)}`;prev.disabled=i===0;next.disabled=i===n-1;
-      const last=i===n-1;hint.classList.toggle('back',last);hT.textContent=last?'Regresa':'Desliza';hS.textContent=last?'Al inicio':(i+1===vi?'Ver video':'Siguiente');
+      const last=i===n-1;hint.classList.toggle('back',last);hT.textContent=last?'Regresa':'Desliza';hS.textContent=last?'Al inicio':(vids.some(v=>v.i===i+1)?'Ver video':'Siguiente');
       syncVideo();}
     let lock=0;
     function go(i){i=Math.max(0,Math.min(n-1,i));const c=cards[i];mark(i);clearTimeout(lock);lock=setTimeout(()=>lock=0,700);
@@ -482,7 +507,7 @@
     prev.addEventListener('click',()=>go(idx-1));
     next.addEventListener('click',()=>go(idx+1));
     hint.addEventListener('click',()=>go(idx===n-1?0:idx+1));
-    document.getElementById('remiGo').addEventListener('click',e=>{e.stopPropagation();go(vi);});
+    track.querySelectorAll('[data-video]').forEach(b=>{const v=vids.find(x=>x.key===b.dataset.video);if(v)b.addEventListener('click',e=>{e.stopPropagation();go(v.i);});});
     track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(idx+1);}else if(e.key==='ArrowLeft'){e.preventDefault();go(idx-1);}});
     let down=false,moved=false,sx=0,sl=0;
     cards.forEach((c,i)=>c.addEventListener('click',()=>{if(i!==idx&&!moved)go(i);}));
@@ -490,9 +515,9 @@
     window.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>5){moved=true;track.classList.add('drag');}track.scrollLeft=sl-dx;});
     window.addEventListener('pointerup',()=>{if(!down)return;down=false;track.classList.remove('drag');if(moved){go(nearest());setTimeout(()=>moved=false,50);}});
     // el video se carga al acercarse a la sección y solo suena/corre en su tarjeta
-    vid.addEventListener('load',()=>{ready=true;setTimeout(syncVideo,400);});
+    vids.forEach(v=>v.frame.addEventListener('load',()=>{v.ready=true;setTimeout(syncVideo,400);}));
     const secObs=new IntersectionObserver(es=>{es.forEach(e=>{
-      if(e.isIntersecting&&!vid.src)vid.src=`https://www.youtube-nocookie.com/embed/${VID}?enablejsapi=1&mute=1&loop=1&playlist=${VID}&playsinline=1&rel=0&modestbranding=1&origin=${encodeURIComponent(location.origin)}`;
+      if(e.isIntersecting)vids.forEach(v=>{if(!v.frame.src)v.frame.src=`https://www.youtube-nocookie.com/embed/${v.id}?enablejsapi=1&mute=1&loop=1&playlist=${v.id}&playsinline=1&rel=0&modestbranding=1&origin=${encodeURIComponent(location.origin)}`;});
       inView=e.intersectionRatio>.5;syncVideo();});},{threshold:[0,.5]});
     secObs.observe(track.closest('.panel'));
     mark(0);
